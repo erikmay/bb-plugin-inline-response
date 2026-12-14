@@ -13,5 +13,5 @@ When you send, the agent receives each quoted passage with your comment as conte
 
 ## Requirements
 
-- bb 0.51 or later.
+- bb 0.52 or later.
 - No account or external service.

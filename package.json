@@ -32,8 +32,8 @@
   ],
   "type": "module",
   "engines": {
-    "bb": ">=0.51",
-    "bbPluginSdk": ">=0.6.216"
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
   },
   "bb": {
     "name": "Inline Comments Plus",
@@ -58,7 +58,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@get-bb/plugin-sdk": "0.6.227",
+    "@get-bb/plugin-sdk": "0.6.321",
     "@pierre/diffs": "~1.2.12",
     "@radix-ui/react-alert-dialog": "^1.2.1",
     "@radix-ui/react-context-menu": "^2.4.1",

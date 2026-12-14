@@ -34,7 +34,7 @@ feedback, and send: the agent gets every quoted passage with your comment on it.
 
 ## Requirements
 
-- bb ≥ 0.51 (Plugin SDK ≥ 0.6.216).
+- bb ≥ 0.52 (Plugin SDK ≥ 0.6.255).
 - No external service or account.
 
 ## Install
