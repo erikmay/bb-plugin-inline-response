@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 - 2026-12-15
+
+- New screenshots that show **Respond** with its key `R`.
+- `scripts/sandbox.sh up` creates a throwaway bb on demand with the plugin and
+  a demo thread; `scripts/screenshots.sh` retakes the screenshots on it with
+  agent-browser.
+
 ## 0.4.0 - 2026-12-15
 
 - Renamed to Inline Response, with the plugin ID `inline-response` and the

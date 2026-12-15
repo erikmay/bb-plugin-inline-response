@@ -107,10 +107,24 @@ the passage it quotes, and the bb 0.51 upgrade.
 
 ## Development
 
-`scripts/sandbox.sh start` runs a separate test bb on `http://127.0.0.1:47786`
-with this plugin installed, so UI checks never touch your real bb;
-`scripts/sandbox.sh install` reinstalls after a change and
-`scripts/sandbox.sh stop` stops it.
+`scripts/sandbox.sh up` creates a throwaway bb on demand: free ports, its own
+data dir, onboarding skipped, this plugin installed from the working tree and a
+demo thread whose agent reply is `scripts/demo/reply.md`. UI checks never touch
+your real bb.
+
+    scripts/sandbox.sh up        # create it; prints the demo thread's URL
+    scripts/sandbox.sh install   # rebuild and reinstall after a change
+    scripts/sandbox.sh bb ...    # any bb command against it
+    scripts/sandbox.sh down      # stop it and delete its data
+
+`scripts/screenshots.sh` retakes everything in `screenshots/` on such a
+sandbox with [agent-browser](https://github.com/vercel-labs/agent-browser):
+it selects passages, responds to them, stages pills and hovers one, then
+captures the thread pane in light mode at 2x. It starts a sandbox if none runs
+and deletes it afterwards (`KEEP_SANDBOX=1` keeps it); pass names such as
+`respond-menu` to retake only those. The demo reply comes from a real agent
+turn (Claude Code with Haiku by default; `SANDBOX_PROVIDER` and
+`SANDBOX_MODEL` change it).
 
     npm install
     npm run typecheck

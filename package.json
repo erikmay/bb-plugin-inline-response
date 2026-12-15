@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-inline-response",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Comment on passages of agent replies and send them with your next message.",
   "license": "WTFPL",
   "author": {
