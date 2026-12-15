@@ -1,23 +1,23 @@
-import { CITE_LABEL } from "./cite-selection";
+import { RESPOND_LABEL } from "./respond-selection";
 import { QUOTE_MASK, maskIcon } from "./icons";
 
 // bb's selection menu on agent replies also offers Add to chat and every other
-// plugin's selection action. Where Cite is offered, the menu keeps only Cite,
+// plugin's selection action. Where Respond is offered, the menu keeps only Respond,
 // so a selection has one obvious next step, and shows its key. bb draws the
 // menu, so its items are hidden here; if bb changes the menu's markup nothing
 // matches and the menu stays as bb draws it.
 const MENU_SELECTOR = '[role="group"][aria-label="Selection actions"]';
-const HIDDEN = "data-inline-comments-hidden";
-const CITE = "data-inline-comments-cite";
+const HIDDEN = "data-inline-response-hidden";
+const RESPOND = "data-inline-response-respond";
 
 const STYLE = `
   [${HIDDEN}] { display: none !important; }
-  [${CITE}] > span[aria-hidden="true"] { display: none !important; }
-  ${MENU_SELECTOR}:has([${CITE}]) {
+  [${RESPOND}] > span[aria-hidden="true"] { display: none !important; }
+  ${MENU_SELECTOR}:has([${RESPOND}]) {
     border-radius: 9999px !important;
     padding: 2px !important;
   }
-  [${CITE}] button {
+  [${RESPOND}] button {
     align-items: center;
     gap: 6px;
     border-radius: 9999px;
@@ -25,11 +25,11 @@ const STYLE = `
     font-size: 13px;
     font-weight: 500;
   }
-  [${CITE}] button > svg { display: none; }
-  [${CITE}] button::before { ${maskIcon(QUOTE_MASK, 14)} }
+  [${RESPOND}] button > svg { display: none; }
+  [${RESPOND}] button::before { ${maskIcon(QUOTE_MASK, 14)} }
   @media not (pointer: coarse) {
-    [${CITE}] button::after {
-      content: "C";
+    [${RESPOND}] button::after {
+      content: "R";
       display: inline-grid;
       place-items: center;
       min-width: 16px;
@@ -42,19 +42,19 @@ const STYLE = `
     }
   }
   @media (pointer: coarse) {
-    [${CITE}] button { padding-right: 12px; }
+    [${RESPOND}] button { padding-right: 12px; }
   }
 `;
 
-function isCite(button: HTMLButtonElement) {
-  return button.textContent?.trim() === CITE_LABEL;
+function isRespond(button: HTMLButtonElement) {
+  return button.textContent?.trim() === RESPOND_LABEL;
 }
 
 function trim(menu: Element) {
-  const cite = [...menu.querySelectorAll("button")].find(isCite);
-  if (!cite) return;
+  const respond = [...menu.querySelectorAll("button")].find(isRespond);
+  if (!respond) return;
   for (const item of menu.children) {
-    if (item.contains(cite)) item.setAttribute(CITE, "");
+    if (item.contains(respond)) item.setAttribute(RESPOND, "");
     else if (!item.hasAttribute(HIDDEN)) item.setAttribute(HIDDEN, "");
   }
 }
@@ -74,9 +74,9 @@ export function mountSelectionMenu() {
   return () => {
     observer.disconnect();
     style.remove();
-    for (const el of document.querySelectorAll(`[${HIDDEN}], [${CITE}]`)) {
+    for (const el of document.querySelectorAll(`[${HIDDEN}], [${RESPOND}]`)) {
       el.removeAttribute(HIDDEN);
-      el.removeAttribute(CITE);
+      el.removeAttribute(RESPOND);
     }
   };
 }

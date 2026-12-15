@@ -1,11 +1,11 @@
 import { selectedMessageRange } from "./highlights";
 
-export const CITE_LABEL = "Cite";
+export const RESPOND_LABEL = "Respond";
 
-export function mountCitationShortcut() {
+export function mountRespondShortcut() {
   const onKeyDown = (event: KeyboardEvent) => {
     if (
-      event.key !== "c" ||
+      event.key !== "r" ||
       event.defaultPrevented ||
       event.isComposing ||
       event.repeat ||
@@ -33,7 +33,7 @@ export function mountCitationShortcut() {
     );
     const actions = [...buttons].filter(
       (button) =>
-        button.textContent?.trim() === CITE_LABEL &&
+        button.textContent?.trim() === RESPOND_LABEL &&
         !button.disabled &&
         button.getClientRects().length > 0,
     );

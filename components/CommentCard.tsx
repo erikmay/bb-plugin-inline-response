@@ -219,7 +219,7 @@ export function CommentCard({
       ref={ref}
       role="dialog"
       aria-label={mode === "create" ? "Add comment" : "Edit comment"}
-      data-inline-comments-card=""
+      data-inline-response-card=""
       style={sheet ? sheetStyle : style}
       className={cn(
         "fixed z-50 overflow-hidden border border-border bg-popover text-sm text-popover-foreground shadow-xl",

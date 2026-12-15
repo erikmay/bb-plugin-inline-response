@@ -1,6 +1,6 @@
 {
-  "name": "bb-plugin-inline-comments-plus",
-  "version": "0.3.2",
+  "name": "bb-plugin-inline-response",
+  "version": "0.4.0",
   "description": "Comment on passages of agent replies and send them with your next message.",
   "license": "WTFPL",
   "author": {
@@ -15,16 +15,16 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/erikmay/bb-plugin-inline-comments-plus.git"
+    "url": "git+https://github.com/erikmay/bb-plugin-inline-response.git"
   },
-  "homepage": "https://github.com/erikmay/bb-plugin-inline-comments-plus",
+  "homepage": "https://github.com/erikmay/bb-plugin-inline-response",
   "bugs": {
-    "url": "https://github.com/erikmay/bb-plugin-inline-comments-plus/issues"
+    "url": "https://github.com/erikmay/bb-plugin-inline-response/issues"
   },
   "keywords": [
     "bb-plugin",
     "comments",
-    "cite",
+    "respond",
     "annotations",
     "quotes",
     "highlights",
@@ -36,7 +36,7 @@
     "bbPluginSdk": ">=0.6.255"
   },
   "bb": {
-    "name": "Inline Comments Plus",
+    "name": "Inline Response",
     "description": "Quote exact passages of an agent reply, add a comment to each, and send them all with your next message.",
     "branding": {
       "icon": "MessageSquare"
@@ -47,7 +47,7 @@
   "bbMarketplace": {
     "category": "thread-content",
     "screenshots": [
-      "./screenshots/cite-menu.png",
+      "./screenshots/respond-menu.png",
       "./screenshots/add-comment.png",
       "./screenshots/staged-comments.png",
       "./screenshots/comment-tooltip.png"

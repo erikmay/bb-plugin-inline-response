@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 - 2026-12-15
+
+- Renamed to Inline Response, with the plugin ID `inline-response` and the
+  repository `erikmay/bb-plugin-inline-response`. Uninstall
+  `inline-comments-plus` before installing it; comments saved under the old ID
+  do not carry over.
+- The selection action is now called **Respond**, and its key is `r` instead
+  of `c`. The marketplace keyword `cite` is now `respond`.
+
 ## 0.3.2 - 2026-12-14
 
 - Requires bb ≥ 0.52 (plugin SDK ≥ 0.6.255); built against plugin SDK 0.6.321.

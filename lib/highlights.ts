@@ -221,9 +221,9 @@ function hitTest(x: number, y: number): string | null {
 export const highlights = {
   mount(generation: number) {
     names = {
-      comment: `inline-comments-${generation}`,
-      pending: `inline-comments-pending-${generation}`,
-      active: `inline-comments-active-${generation}`,
+      comment: `inline-response-${generation}`,
+      pending: `inline-response-pending-${generation}`,
+      active: `inline-response-active-${generation}`,
     };
     const style = document.createElement("style");
     style.textContent = `
@@ -258,8 +258,8 @@ export const highlights = {
       ${PILL} > svg { display: none; }
       ${PILL}::before { ${maskIcon(QUOTE_MASK, 14)} }
       [contenteditable="true"] ${PILL}::after { ${maskIcon(PENCIL_MASK, 13)} margin-left: 3px; opacity: 0.85; }
-      html.inline-comments-hover [data-markdown-preview],
-      html.inline-comments-hover [data-markdown-preview] * { cursor: pointer !important; }
+      html.inline-response-hover [data-markdown-preview],
+      html.inline-response-hover [data-markdown-preview] * { cursor: pointer !important; }
     `;
     document.head.appendChild(style);
 
@@ -275,7 +275,7 @@ export const highlights = {
       if (moveQueued || resolved.size === 0) {
         if (resolved.size === 0 && hoveredId) {
           hoveredId = null;
-          document.documentElement.classList.remove("inline-comments-hover");
+          document.documentElement.classList.remove("inline-response-hover");
         }
         return;
       }
@@ -286,7 +286,7 @@ export const highlights = {
         const id = hitTest(lastMove.clientX, lastMove.clientY);
         if (id === hoveredId) return;
         hoveredId = id;
-        document.documentElement.classList.toggle("inline-comments-hover", id !== null);
+        document.documentElement.classList.toggle("inline-response-hover", id !== null);
         rebuild();
       });
     };
@@ -309,7 +309,7 @@ export const highlights = {
       if (resolved.size === 0) return;
       if (!window.getSelection()?.isCollapsed) return;
       const target = event.target as Element | null;
-      if (target?.closest?.("a, button, input, textarea, [data-inline-comments-card]")) return;
+      if (target?.closest?.("a, button, input, textarea, [data-inline-response-card]")) return;
       const id = hitTest(event.clientX, event.clientY);
       if (id) clickHandler?.(id, null);
     };
@@ -333,7 +333,7 @@ export const highlights = {
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointerover", onOver);
-      document.documentElement.classList.remove("inline-comments-hover");
+      document.documentElement.classList.remove("inline-response-hover");
       clearTimeout(flashTimer);
       flashed = null;
       if (names && supported()) for (const name of Object.values(names)) CSS.highlights.delete(name);

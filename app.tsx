@@ -1,4 +1,4 @@
-// Inline Comments: select text in a message, choose "Cite", and the
+// Inline Response: select text in a message, choose "Respond", and the
 // passage (with an optional comment) rides along with your next message as a
 // pill in the composer. Highlighted passages open their comment on click.
 import {
@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { CommentOverlay } from "./components/CommentOverlay";
 import { editorStore } from "./lib/editor-store";
 import { captureSelection, highlights } from "./lib/highlights";
-import { CITE_LABEL, mountCitationShortcut } from "./lib/cite-selection";
+import { RESPOND_LABEL, mountRespondShortcut } from "./lib/respond-selection";
 import { mountSelectionMenu } from "./lib/selection-menu";
 import { mountTouchMenuDock } from "./lib/touch-menu-dock";
 
@@ -21,8 +21,8 @@ export default definePluginApp((app) => {
     mount: ({ generation }) => highlights.mount(generation),
   });
   app.contentScripts.register({
-    id: "cite-selection-shortcut",
-    mount: () => mountCitationShortcut(),
+    id: "respond-selection-shortcut",
+    mount: () => mountRespondShortcut(),
   });
   app.contentScripts.register({
     id: "selection-menu",
@@ -39,8 +39,8 @@ export default definePluginApp((app) => {
   // thread has a composer to take the pill: no button on every message, and
   // none in timelines without a composer.
   app.slots.messageAction({
-    id: "cite",
-    title: CITE_LABEL,
+    id: "respond",
+    title: RESPOND_LABEL,
     icon: "MessageSquarePlus",
     experimental_group: experimental_MESSAGE_ACTION_GROUPS.compose,
     experimental_order: 20,
@@ -48,7 +48,7 @@ export default definePluginApp((app) => {
       const quote = selection.text.trim();
       if (composer === null || !quote) return null;
       return {
-        label: CITE_LABEL,
+        label: RESPOND_LABEL,
         run() {
           if (quote.length > MAX_QUOTE) {
             toast.error("Select at most 20,000 characters.");
