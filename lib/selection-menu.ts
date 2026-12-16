@@ -1,14 +1,14 @@
-import { RESPOND_LABEL } from "./respond-selection";
-import { QUOTE_MASK, maskIcon } from "./icons";
+import { RESPOND_LABEL } from "./respond-selection"
+import { QUOTE_MASK, maskIcon } from "./icons"
 
 // bb's selection menu on agent replies also offers Add to chat and every other
 // plugin's selection action. Where Respond is offered, the menu keeps only Respond,
 // so a selection has one obvious next step, and shows its key. bb draws the
 // menu, so its items are hidden here; if bb changes the menu's markup nothing
 // matches and the menu stays as bb draws it.
-const MENU_SELECTOR = '[role="group"][aria-label="Selection actions"]';
-const HIDDEN = "data-inline-response-hidden";
-const RESPOND = "data-inline-response-respond";
+const MENU_SELECTOR = '[role="group"][aria-label="Selection actions"]'
+const HIDDEN = "data-inline-response-hidden"
+const RESPOND = "data-inline-response-respond"
 
 const STYLE = `
   [${HIDDEN}] { display: none !important; }
@@ -44,39 +44,39 @@ const STYLE = `
   @media (pointer: coarse) {
     [${RESPOND}] button { padding-right: 12px; }
   }
-`;
+`
 
 function isRespond(button: HTMLButtonElement) {
-  return button.textContent?.trim() === RESPOND_LABEL;
+  return button.textContent?.trim() === RESPOND_LABEL
 }
 
 function trim(menu: Element) {
-  const respond = [...menu.querySelectorAll("button")].find(isRespond);
-  if (!respond) return;
+  const respond = [...menu.querySelectorAll("button")].find(isRespond)
+  if (!respond) return
   for (const item of menu.children) {
-    if (item.contains(respond)) item.setAttribute(RESPOND, "");
-    else if (!item.hasAttribute(HIDDEN)) item.setAttribute(HIDDEN, "");
+    if (item.contains(respond)) item.setAttribute(RESPOND, "")
+    else if (!item.hasAttribute(HIDDEN)) item.setAttribute(HIDDEN, "")
   }
 }
 
 export function mountSelectionMenu() {
-  const style = document.createElement("style");
-  style.textContent = STYLE;
-  document.head.appendChild(style);
+  const style = document.createElement("style")
+  style.textContent = STYLE
+  document.head.appendChild(style)
 
   const scan = () => {
-    for (const menu of document.querySelectorAll(MENU_SELECTOR)) trim(menu);
-  };
-  const observer = new MutationObserver(scan);
-  observer.observe(document.body, { childList: true, subtree: true });
-  scan();
+    for (const menu of document.querySelectorAll(MENU_SELECTOR)) trim(menu)
+  }
+  const observer = new MutationObserver(scan)
+  observer.observe(document.body, { childList: true, subtree: true })
+  scan()
 
   return () => {
-    observer.disconnect();
-    style.remove();
+    observer.disconnect()
+    style.remove()
     for (const el of document.querySelectorAll(`[${HIDDEN}], [${RESPOND}]`)) {
-      el.removeAttribute(HIDDEN);
-      el.removeAttribute(RESPOND);
+      el.removeAttribute(HIDDEN)
+      el.removeAttribute(RESPOND)
     }
-  };
+  }
 }

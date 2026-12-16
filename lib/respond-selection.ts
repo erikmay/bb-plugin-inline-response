@@ -1,6 +1,6 @@
-import { selectedMessageRange } from "./highlights";
+import { selectedMessageRange } from "./highlights"
 
-export const RESPOND_LABEL = "Respond";
+export const RESPOND_LABEL = "Respond"
 
 export function mountRespondShortcut() {
   const onKeyDown = (event: KeyboardEvent) => {
@@ -14,36 +14,29 @@ export function mountRespondShortcut() {
       event.altKey ||
       event.shiftKey
     ) {
-      return;
+      return
     }
 
-    const target = event.target;
-    if (
-      target instanceof HTMLElement &&
-      (target.isContentEditable || target.closest("input, textarea, select"))
-    ) {
-      return;
+    const target = event.target
+    if (target instanceof HTMLElement && (target.isContentEditable || target.closest("input, textarea, select"))) {
+      return
     }
-    if (!selectedMessageRange()) return;
+    if (!selectedMessageRange()) return
 
     // Use the host's selection action so it supplies the correct message and
     // composer, then dismisses the menu just as it does on a pointer click.
-    const buttons = document.querySelectorAll<HTMLButtonElement>(
-      '[data-radix-popper-content-wrapper] [data-state="open"] button',
-    );
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-radix-popper-content-wrapper] [data-state="open"] button')
     const actions = [...buttons].filter(
-      (button) =>
-        button.textContent?.trim() === RESPOND_LABEL &&
-        !button.disabled &&
-        button.getClientRects().length > 0,
-    );
-    if (actions.length !== 1) return;
+      (button) => button.textContent?.trim() === RESPOND_LABEL && !button.disabled && button.getClientRects().length > 0
+    )
+    const [action] = actions
+    if (actions.length !== 1 || !action) return
 
-    event.preventDefault();
-    event.stopPropagation();
-    actions[0].click();
-  };
+    event.preventDefault()
+    event.stopPropagation()
+    action.click()
+  }
 
-  document.addEventListener("keydown", onKeyDown, true);
-  return () => document.removeEventListener("keydown", onKeyDown, true);
+  document.addEventListener("keydown", onKeyDown, true)
+  return () => document.removeEventListener("keydown", onKeyDown, true)
 }

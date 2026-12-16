@@ -2,6 +2,19 @@
   "name": "bb-plugin-inline-response",
   "version": "0.4.1",
   "description": "Comment on passages of agent replies and send them with your next message.",
+  "keywords": [
+    "annotations",
+    "bb-plugin",
+    "comments",
+    "feedback",
+    "highlights",
+    "quotes",
+    "respond"
+  ],
+  "homepage": "https://github.com/erikmay/bb-plugin-inline-response",
+  "bugs": {
+    "url": "https://github.com/erikmay/bb-plugin-inline-response/issues"
+  },
   "license": "WTFPL",
   "author": {
     "name": "Boros Máté",
@@ -17,41 +30,14 @@
     "type": "git",
     "url": "git+https://github.com/erikmay/bb-plugin-inline-response.git"
   },
-  "homepage": "https://github.com/erikmay/bb-plugin-inline-response",
-  "bugs": {
-    "url": "https://github.com/erikmay/bb-plugin-inline-response/issues"
-  },
-  "keywords": [
-    "bb-plugin",
-    "comments",
-    "respond",
-    "annotations",
-    "quotes",
-    "highlights",
-    "feedback"
-  ],
   "type": "module",
-  "engines": {
-    "bb": ">=0.52",
-    "bbPluginSdk": ">=0.6.255"
-  },
-  "bb": {
-    "name": "Inline Response",
-    "description": "Quote exact passages of an agent reply, add a comment to each, and send them all with your next message.",
-    "branding": {
-      "icon": "MessageSquare"
-    },
-    "server": "./server.ts",
-    "app": "./app.tsx"
-  },
-  "bbMarketplace": {
-    "category": "thread-content",
-    "screenshots": [
-      "./screenshots/respond-menu.png",
-      "./screenshots/add-comment.png",
-      "./screenshots/staged-comments.png",
-      "./screenshots/comment-tooltip.png"
-    ]
+  "scripts": {
+    "check": "vp check --deny-warnings && vp test && node scripts/release-version.ts --check",
+    "format": "vp fmt",
+    "test": "vp test",
+    "typecheck": "tsc --noEmit",
+    "build": "bb plugin build",
+    "types": "bb plugin types"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.3.0",
@@ -70,22 +56,49 @@
     "@radix-ui/react-popover": "^1.3.1",
     "@radix-ui/react-select": "^2.4.1",
     "@radix-ui/react-tooltip": "^1.4.1",
-    "@types/better-sqlite3": "^7.6.12",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "better-sqlite3": "^12.0.0",
+    "better-sqlite3": "^13.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cron-parser": "^5.5.0",
     "hono": "^4.13.16",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sonner": "^1.7.4",
     "tailwind-merge": "^3.7.0",
-    "typescript": "^5.7.0",
-    "vaul": "^1.1.2"
+    "typescript": "^7.0.2",
+    "vaul": "^1.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "vite-plus": "1.10.0",
+    "vitest": "5.1.2"
   },
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "build": "bb plugin build"
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "bb": {
+    "name": "Inline Response",
+    "description": "Quote exact passages of an agent reply, add a comment to each, and send them all with your next message.",
+    "branding": {
+      "icon": "MessageSquare"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "screenshots": [
+      "./screenshots/respond-menu.png",
+      "./screenshots/add-comment.png",
+      "./screenshots/staged-comments.png",
+      "./screenshots/comment-tooltip.png"
+    ]
   }
 }

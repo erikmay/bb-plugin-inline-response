@@ -126,9 +126,9 @@ and deletes it afterwards (`KEEP_SANDBOX=1` keeps it); pass names such as
 turn (Claude Code with Haiku by default; `SANDBOX_PROVIDER` and
 `SANDBOX_MODEL` change it).
 
-    npm install
-    npm run typecheck
-    bb plugin build
+    pnpm install
+    pnpm check
+    pnpm build
     bb plugin install . --yes
 
 `bb plugin dev .` rebuilds and reloads on every change.

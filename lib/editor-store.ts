@@ -1,41 +1,41 @@
-import type { PluginComposerApi } from "@get-bb/plugin-sdk/app";
+import type { PluginComposerApi } from "@get-bb/plugin-sdk/app"
 
 export type EditorRequest =
   | {
-      mode: "create";
-      threadId: string;
-      messageId: string;
-      messageSeq: number | undefined;
-      quote: string;
-      range: Range | null;
-      composer: PluginComposerApi;
+      mode: "create"
+      threadId: string
+      messageId: string
+      messageSeq: number | undefined
+      quote: string
+      range: Range | null
+      composer: PluginComposerApi
     }
   | {
-      mode: "edit";
-      threadId: string;
-      commentId: string;
+      mode: "edit"
+      threadId: string
+      commentId: string
       /** Where to open; defaults to the comment's highlight in the transcript. */
-      anchor?: Element;
-    };
+      anchor?: Element
+    }
 
-let current: EditorRequest | null = null;
-const listeners = new Set<() => void>();
+let current: EditorRequest | null = null
+const listeners = new Set<() => void>()
 
 export const editorStore = {
   getSnapshot: () => current,
-  subscribe(listener: () => void) {
-    listeners.add(listener);
+  subscribe: (listener: () => void) => {
+    listeners.add(listener)
     return () => {
-      listeners.delete(listener);
-    };
+      listeners.delete(listener)
+    }
   },
-  open(request: EditorRequest) {
-    current = request;
-    for (const listener of listeners) listener();
+  open: (request: EditorRequest) => {
+    current = request
+    for (const listener of listeners) listener()
   },
-  close() {
-    if (current === null) return;
-    current = null;
-    for (const listener of listeners) listener();
-  },
-};
+  close: () => {
+    if (current === null) return
+    current = null
+    for (const listener of listeners) listener()
+  }
+}

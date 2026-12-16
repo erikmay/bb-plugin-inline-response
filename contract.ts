@@ -1,9 +1,9 @@
-import { defineRpcContract } from "@get-bb/plugin-sdk";
-import { z } from "zod";
+import { defineRpcContract } from "@get-bb/plugin-sdk"
+import { z } from "zod"
 
-export { MENTION_PROVIDER } from "./lib/mention-provider";
+export { MENTION_PROVIDER } from "./lib/mention-provider"
 
-const commentId = z.string().regex(/^[\w-]{1,100}$/);
+const commentId = z.string().regex(/^[\w-]{1,100}$/)
 
 export const commentSchema = z.object({
   id: commentId,
@@ -14,14 +14,14 @@ export const commentSchema = z.object({
   quote: z.string().trim().min(1).max(20000),
   body: z.string().max(10000),
   createdAt: z.string(),
-  updatedAt: z.string(),
-});
-export type Comment = z.infer<typeof commentSchema>;
+  updatedAt: z.string()
+})
+export type Comment = z.infer<typeof commentSchema>
 
 export const rpcContract = defineRpcContract({
   comments_get: {
     input: z.object({ ids: z.array(commentId).max(200) }),
-    output: z.object({ comments: z.array(commentSchema) }),
+    output: z.object({ comments: z.array(commentSchema) })
   },
   comment_save: {
     input: commentSchema.pick({
@@ -30,12 +30,12 @@ export const rpcContract = defineRpcContract({
       messageId: true,
       messageSeq: true,
       quote: true,
-      body: true,
+      body: true
     }),
-    output: commentSchema,
+    output: commentSchema
   },
   comment_delete: {
     input: z.object({ id: commentId }),
-    output: z.object({ removed: z.boolean() }),
-  },
-});
+    output: z.object({ removed: z.boolean() })
+  }
+})
